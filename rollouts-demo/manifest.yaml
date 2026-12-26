@@ -10,13 +10,32 @@ spec:
     targetPort: 80
 ---
 apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: fail-check
+spec:
+  metrics:
+  - name: fail-check
+    provider:
+      job:
+        spec:
+          backoffLimit: 0
+          template:
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: fail
+                image: busybox:1.36
+                command: ["sh", "-c", "echo simulated-failure; exit 1"]
+---
+apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
   name: rollouts-demo
 spec:
   replicas: 2
   revisionHistoryLimit: 2
-  progressDeadlineSeconds: 30
+  progressDeadlineSeconds: 60
   selector:
     matchLabels:
       app: rollouts-demo
@@ -27,11 +46,14 @@ spec:
     spec:
       containers:
       - name: rollouts-demo
-        image: nginx:does-not-exist
+        image: nginx:1.25
         ports:
         - containerPort: 80
   strategy:
     canary:
+      analysis:
+        templates:
+        - templateName: fail-check
       steps:
       - setWeight: 50
       - pause:
