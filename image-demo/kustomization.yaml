@@ -1,0 +1,5 @@
+resources:
+- deployment.yaml
+images:
+- name: nginx
+  newTag: "1.25"
