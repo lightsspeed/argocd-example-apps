@@ -2,5 +2,5 @@ resources:
 - guestbook-ui-deployment.yaml
 - guestbook-ui-svc.yaml
 images:
-- name: lightsspeed/gb-frontend
+- name: lightsspeed/guestbook
   newTag: "1.0.0"
