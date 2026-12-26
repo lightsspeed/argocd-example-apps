@@ -1,0 +1,6 @@
+resources:
+- guestbook-ui-deployment.yaml
+- guestbook-ui-svc.yaml
+images:
+- name: lightsspeed/gb-frontend
+  newTag: "1.0.0"
